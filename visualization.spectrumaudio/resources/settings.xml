@@ -1,0 +1,222 @@
+<?xml version='1.0' encoding='utf-8'?>
+<settings version="1">
+  <section id="addon" label="0" help="0">
+    <category id="main" label="128" help="0">
+      <group id="1" label="0">
+        <setting id="fft" type="integer" label="30001" help="30100">
+          <default>1024</default>
+          <constraints>
+            <options>
+              <option label="30002">512</option>
+              <option label="30003">1024</option>
+              <option label="30004">2048</option>
+              <option label="30005">4096</option>
+              <option label="30006">8192</option>
+              <option label="30007">16384</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string" />
+        </setting>
+        <setting id="seconds" type="integer" label="30008" help="30101">
+          <default>10</default>
+          <constraints>
+            <options>
+              <option label="30200">5</option>
+              <option label="30201">10</option>
+              <option label="30202">15</option>
+              <option label="30203">20</option>
+              <option label="30204">25</option>
+              <option label="30205">30</option>
+              <option label="30206">40</option>
+              <option label="30207">50</option>
+              <option label="30208">60</option>
+              <option label="30209">75</option>
+              <option label="30210">90</option>
+              <option label="30211">105</option>
+              <option label="30212">120</option>
+              <option label="30213">150</option>
+              <option label="30214">180</option>
+              <option label="30215">210</option>
+              <option label="30216">240</option>
+              <option label="30217">270</option>
+              <option label="30218">300</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string" />
+        </setting>
+        <setting id="scale" type="integer" label="30009" help="30102">
+          <default>1</default>
+          <constraints>
+            <options>
+              <option label="30010">0</option>
+              <option label="30011">1</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string" />
+        </setting>
+        <setting id="orientation" type="integer" label="30012" help="30103">
+          <default>0</default>
+          <constraints>
+            <options>
+              <option label="30013">0</option>
+              <option label="30014">1</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string" />
+        </setting>
+        <setting id="palette" type="integer" label="30015" help="30104">
+          <default>0</default>
+          <constraints>
+            <options>
+              <option label="30016">0</option>
+              <option label="30017">1</option>
+              <option label="30018">2</option>
+              <option label="30019">3</option>
+              <option label="30036">4</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string" />
+        </setting>
+        <setting id="brightness" type="integer" label="30020" help="30105">
+          <default>100</default>
+          <constraints>
+            <options>
+              <option label="30219">0</option>
+              <option label="30200">5</option>
+              <option label="30201">10</option>
+              <option label="30202">15</option>
+              <option label="30203">20</option>
+              <option label="30204">25</option>
+              <option label="30205">30</option>
+              <option label="30220">35</option>
+              <option label="30206">40</option>
+              <option label="30221">45</option>
+              <option label="30207">50</option>
+              <option label="30222">55</option>
+              <option label="30208">60</option>
+              <option label="30223">65</option>
+              <option label="30224">70</option>
+              <option label="30209">75</option>
+              <option label="30225">80</option>
+              <option label="30226">85</option>
+              <option label="30210">90</option>
+              <option label="30227">95</option>
+              <option label="30228">100</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string" />
+        </setting>
+        <setting id="minHz" type="integer" label="30021" help="30106">
+          <default>30</default>
+          <constraints>
+            <options>
+              <option label="30219">0</option>
+              <option label="30201">10</option>
+              <option label="30203">20</option>
+              <option label="30205">30</option>
+              <option label="30206">40</option>
+              <option label="30207">50</option>
+              <option label="30208">60</option>
+              <option label="30224">70</option>
+              <option label="30225">80</option>
+              <option label="30210">90</option>
+              <option label="30228">100</option>
+              <option label="30213">150</option>
+              <option label="30229">200</option>
+              <option label="30230">250</option>
+              <option label="30218">300</option>
+              <option label="30231">350</option>
+              <option label="30232">400</option>
+              <option label="30233">450</option>
+              <option label="30234">500</option>
+              <option label="30235">550</option>
+              <option label="30236">600</option>
+              <option label="30237">650</option>
+              <option label="30238">700</option>
+              <option label="30239">750</option>
+              <option label="30240">800</option>
+              <option label="30241">850</option>
+              <option label="30242">900</option>
+              <option label="30243">950</option>
+              <option label="30244">1000</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string" />
+        </setting>
+        <setting id="maxHz" type="integer" label="30022" help="30107">
+          <default>20000</default>
+          <constraints>
+            <options>
+              <option label="30023">4000</option>
+              <option label="30024">8000</option>
+              <option label="30025">12000</option>
+              <option label="30026">16000</option>
+              <option label="30027">20000</option>
+              <option label="30028">24000</option>
+              <option label="30029">48000</option>
+              <option label="30030">96000</option>
+              <option label="30031">192000</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string" />
+        </setting>
+        <setting id="floor" type="integer" label="30032" help="30108">
+          <default>-100</default>
+          <constraints>
+            <options>
+              <option label="30245">-150</option>
+              <option label="30246">-145</option>
+              <option label="30247">-140</option>
+              <option label="30248">-135</option>
+              <option label="30249">-130</option>
+              <option label="30250">-125</option>
+              <option label="30251">-120</option>
+              <option label="30252">-115</option>
+              <option label="30253">-110</option>
+              <option label="30254">-105</option>
+              <option label="30255">-100</option>
+              <option label="30256">-95</option>
+              <option label="30257">-90</option>
+              <option label="30258">-85</option>
+              <option label="30259">-80</option>
+              <option label="30260">-75</option>
+              <option label="30261">-70</option>
+              <option label="30262">-65</option>
+              <option label="30263">-60</option>
+              <option label="30264">-55</option>
+              <option label="30265">-50</option>
+              <option label="30266">-45</option>
+              <option label="30267">-40</option>
+              <option label="30268">-35</option>
+              <option label="30269">-30</option>
+              <option label="30270">-25</option>
+              <option label="30271">-20</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string" />
+        </setting>
+        <setting id="ceiling" type="integer" label="30033" help="30109">
+          <default>0</default>
+          <constraints>
+            <options>
+              <option label="30263">-60</option>
+              <option label="30264">-55</option>
+              <option label="30265">-50</option>
+              <option label="30266">-45</option>
+              <option label="30267">-40</option>
+              <option label="30268">-35</option>
+              <option label="30269">-30</option>
+              <option label="30270">-25</option>
+              <option label="30271">-20</option>
+              <option label="30272">-15</option>
+              <option label="30273">-10</option>
+              <option label="30274">-5</option>
+              <option label="30219">0</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string" />
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>

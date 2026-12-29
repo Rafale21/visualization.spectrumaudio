@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="visualization.spectrumaudio" version="1.0.0" name="Spectrum Audio" provider-name="rafale21">
+ <requires>@ADDON_DEPENDS@</requires>
+ <extension point="xbmc.player.musicviz" library_@PLATFORM@="@LIBRARY_FILENAME@"/>
+ <extension point="xbmc.addon.metadata">
+  <platform>@PLATFORM@</platform>
+  <license>GPL-2.0-or-later</license>
+  <summary lang="en_GB">Real-time audio spectrogram</summary>
+  <description lang="en_GB">Real-time audio spectrogram. FFT size (512–16384) · Visible duration (s) (5–300) · Palette (5)</description>
+  <summary lang="fr_FR">Spectrogramme audio en temps réel</summary>
+  <description lang="fr_FR">Spectrogramme audio en temps réel. Taille de la FFT (512–16384) · Durée visible (s) (5–300) · Palette (5)</description>
+  <summary lang="de_DE">Echtzeit-Audiospektrogramm</summary>
+  <description lang="de_DE">Echtzeit-Audiospektrogramm. FFT-Größe (512–16384) · Anzeigedauer (s) (5–300) · Farbpalette (5)</description>
+  <summary lang="es_ES">Espectrograma de audio en tiempo real</summary>
+  <description lang="es_ES">Espectrograma de audio en tiempo real. Tamaño de la FFT (512–16384) · Duración visible (s) (5–300) · Paleta (5)</description>
+  <summary lang="it_IT">Spettrogramma audio in tempo reale</summary>
+  <description lang="it_IT">Spettrogramma audio in tempo reale. Dimensione FFT (512–16384) · Durata visibile (s) (5–300) · Tavolozza (5)</description>
+  <summary lang="pt_BR">Espectrograma de áudio em tempo real</summary>
+  <description lang="pt_BR">Espectrograma de áudio em tempo real. Tamanho da FFT (512–16384) · Duração visível (s) (5–300) · Paleta (5)</description>
+  <summary lang="nl_NL">Audiospectrogram in realtime</summary>
+  <description lang="nl_NL">Audiospectrogram in realtime. FFT-grootte (512–16384) · Zichtbare duur (s) (5–300) · Kleurenpalet (5)</description>
+  <summary lang="pl_PL">Spektrogram dźwięku w czasie rzeczywistym</summary>
+  <description lang="pl_PL">Spektrogram dźwięku w czasie rzeczywistym. Rozmiar FFT (512–16384) · Widoczny czas (s) (5–300) · Paleta (5)</description>
+  <summary lang="ru_RU">Спектрограмма звука в реальном времени</summary>
+  <description lang="ru_RU">Спектрограмма звука в реальном времени. Размер БПФ (512–16384) · Время на экране (s) (5–300) · Палитра (5)</description>
+  <summary lang="uk_UA">Спектрограма звуку в реальному часі</summary>
+  <description lang="uk_UA">Спектрограма звуку в реальному часі. Розмір ШПФ (512–16384) · Видимий час (s) (5–300) · Палітра (5)</description>
+  <summary lang="tr_TR">Gerçek zamanlı ses spektrogramı</summary>
+  <description lang="tr_TR">Gerçek zamanlı ses spektrogramı. FFT boyutu (512–16384) · Görünen süre (s) (5–300) · Palet (5)</description>
+  <summary lang="zh_CN">实时音频频谱图</summary>
+  <description lang="zh_CN">实时音频频谱图. FFT 大小 (512–16384) · 显示时长 (s) (5–300) · 配色 (5)</description>
+  <summary lang="zh_TW">即時音訊頻譜圖</summary>
+  <description lang="zh_TW">即時音訊頻譜圖. FFT 大小 (512–16384) · 顯示時間 (s) (5–300) · 配色 (5)</description>
+  <summary lang="ja_JP">リアルタイム音声スペクトログラム</summary>
+  <description lang="ja_JP">リアルタイム音声スペクトログラム. FFT サイズ (512–16384) · 表示時間 (s) (5–300) · 配色 (5)</description>
+  <summary lang="ko_KR">실시간 오디오 스펙트로그램</summary>
+  <description lang="ko_KR">실시간 오디오 스펙트로그램. FFT 크기 (512–16384) · 표시 시간 (s) (5–300) · 색상표 (5)</description>
+  <summary lang="ar_SA">مخطط طيف صوتي لحظي</summary>
+  <description lang="ar_SA">مخطط طيف صوتي لحظي. حجم FFT (512–16384) · مدة العرض (s) (5–300) · لوحة الألوان (5)</description>
+  <summary lang="hi_IN">वास्तविक समय में ध्वनि का स्पेक्ट्रोग्राम</summary>
+  <description lang="hi_IN">वास्तविक समय में ध्वनि का स्पेक्ट्रोग्राम. FFT का आकार (512–16384) · दिखाई देने वाली अवधि (s) (5–300) · रंग योजना (5)</description>
+  <summary lang="id_ID">Spektrogram audio waktu nyata</summary>
+  <description lang="id_ID">Spektrogram audio waktu nyata. Ukuran FFT (512–16384) · Durasi tampilan (s) (5–300) · Palet (5)</description>
+  <summary lang="sv_SE">Ljudspektrogram i realtid</summary>
+  <description lang="sv_SE">Ljudspektrogram i realtid. FFT-storlek (512–16384) · Visad tid (s) (5–300) · Färgpalett (5)</description>
+  <summary lang="en_US">Real-time audio spectrogram</summary>
+  <description lang="en_US">Real-time audio spectrogram. FFT size (512–16384) · Visible duration (s) (5–300) · Palette (5)</description>
+  <summary lang="en_AU">Real-time audio spectrogram</summary>
+  <description lang="en_AU">Real-time audio spectrogram. FFT size (512–16384) · Visible duration (s) (5–300) · Palette (5)</description>
+  <summary lang="en_NZ">Real-time audio spectrogram</summary>
+  <description lang="en_NZ">Real-time audio spectrogram. FFT size (512–16384) · Visible duration (s) (5–300) · Palette (5)</description>
+  <summary lang="fr_CA">Spectrogramme audio en temps réel</summary>
+  <description lang="fr_CA">Spectrogramme audio en temps réel. Taille de la FFT (512–16384) · Durée visible (s) (5–300) · Palette (5)</description>
+  <summary lang="es_AR">Espectrograma de audio en tiempo real</summary>
+  <description lang="es_AR">Espectrograma de audio en tiempo real. Tamaño de la FFT (512–16384) · Duración visible (s) (5–300) · Paleta (5)</description>
+  <summary lang="es_MX">Espectrograma de audio en tiempo real</summary>
+  <description lang="es_MX">Espectrograma de audio en tiempo real. Tamaño de la FFT (512–16384) · Duración visible (s) (5–300) · Paleta (5)</description>
+  <summary lang="pt_PT">Espectrograma de áudio em tempo real</summary>
+  <description lang="pt_PT">Espectrograma de áudio em tempo real. Tamanho da FFT (512–16384) · Duração visível (s) (5–300) · Paleta (5)</description>
+  <assets><icon>resources/icon.png</icon><screenshot>resources/spectrum-1.jpg</screenshot><screenshot>resources/spectrum-2.jpg</screenshot></assets>
+ </extension>
+</addon>

@@ -1,0 +1,488 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt_BR\n"
+
+msgctxt "#30001"
+msgid "FFT size"
+msgstr "Tamanho da FFT"
+
+msgctxt "#30002"
+msgid "512"
+msgstr "512"
+
+msgctxt "#30003"
+msgid "1024"
+msgstr "1024"
+
+msgctxt "#30004"
+msgid "2048"
+msgstr "2048"
+
+msgctxt "#30005"
+msgid "4096"
+msgstr "4096"
+
+msgctxt "#30006"
+msgid "8192"
+msgstr "8192"
+
+msgctxt "#30007"
+msgid "16384"
+msgstr "16384"
+
+msgctxt "#30008"
+msgid "Visible duration (s)"
+msgstr "Duração visível (s)"
+
+msgctxt "#30009"
+msgid "Frequency scale"
+msgstr "Escala de frequências"
+
+msgctxt "#30010"
+msgid "Logarithmic"
+msgstr "Logarítmica"
+
+msgctxt "#30011"
+msgid "Linear"
+msgstr "Linear"
+
+msgctxt "#30012"
+msgid "Scrolling"
+msgstr "Rolagem"
+
+msgctxt "#30013"
+msgid "Horizontal"
+msgstr "Horizontal"
+
+msgctxt "#30014"
+msgid "Vertical"
+msgstr "Vertical"
+
+msgctxt "#30015"
+msgid "Palette"
+msgstr "Paleta"
+
+msgctxt "#30016"
+msgid "Fire"
+msgstr "Fogo"
+
+msgctxt "#30017"
+msgid "Amber"
+msgstr "Âmbar"
+
+msgctxt "#30018"
+msgid "Green"
+msgstr "Verde"
+
+msgctxt "#30019"
+msgid "Monochrome"
+msgstr "Monocromática"
+
+msgctxt "#30020"
+msgid "Brightness (%)"
+msgstr "Brilho (%)"
+
+msgctxt "#30021"
+msgid "Minimum frequency (Hz)"
+msgstr "Frequência mínima (Hz)"
+
+msgctxt "#30022"
+msgid "Maximum frequency (Hz)"
+msgstr "Frequência máxima (Hz)"
+
+msgctxt "#30023"
+msgid "4000"
+msgstr "4000"
+
+msgctxt "#30024"
+msgid "8000"
+msgstr "8000"
+
+msgctxt "#30025"
+msgid "12000"
+msgstr "12000"
+
+msgctxt "#30026"
+msgid "16000"
+msgstr "16000"
+
+msgctxt "#30027"
+msgid "20000"
+msgstr "20000"
+
+msgctxt "#30028"
+msgid "24000"
+msgstr "24000"
+
+msgctxt "#30029"
+msgid "48000"
+msgstr "48000"
+
+msgctxt "#30030"
+msgid "96000"
+msgstr "96000"
+
+msgctxt "#30031"
+msgid "192000"
+msgstr "192000"
+
+msgctxt "#30032"
+msgid "Minimum level (dBFS)"
+msgstr "Nível mínimo (dBFS)"
+
+msgctxt "#30033"
+msgid "Maximum level (dBFS)"
+msgstr "Nível máximo (dBFS)"
+
+msgctxt "#30036"
+msgid "Evolving"
+msgstr "Evolutiva"
+
+msgctxt "#30100"
+msgid "A larger FFT separates close frequencies. A smaller FFT shows short sounds more clearly. Changing it clears the display."
+msgstr "Uma FFT maior separa frequências próximas. Uma menor mostra melhor os sons curtos. A alteração apaga o gráfico."
+
+msgctxt "#30101"
+msgid "Shows and stores only this many seconds. Longer durations slow the scroll and use more memory. Changing this clears the display."
+msgstr "Só os segundos visíveis são armazenados. Aumentar a duração reduz a velocidade e usa mais memória. A alteração apaga o gráfico."
+
+msgctxt "#30102"
+msgid "Linear gives equal space to equal frequency intervals. Logarithmic expands the bass and gives equal space to each octave."
+msgstr "A escala linear distribui o espaço por Hz. A logarítmica amplia os graves e dá o mesmo espaço a cada oitava."
+
+msgctxt "#30103"
+msgid "Horizontal scrolls left with bass at the bottom. Vertical scrolls down with bass on the left."
+msgstr "Na horizontal, o gráfico vai para a esquerda com os graves embaixo. Na vertical, desce com os graves à esquerda."
+
+msgctxt "#30104"
+msgid "Maps sound levels to colours. Evolving recolours the image over a 20-minute cycle without rotating it."
+msgstr "Associa cores aos níveis sonoros. A paleta evolutiva muda as cores em ciclos de 20 minutos sem girar a imagem."
+
+msgctxt "#30105"
+msgid "Dims the visualizer without changing audio volume or the detection threshold."
+msgstr "Altera o brilho sem alterar o volume ou o limiar de detecção."
+
+msgctxt "#30106"
+msgid "Hides frequencies below this value. Raise it to focus on higher sounds. Keep it below the maximum."
+msgstr "Oculta frequências inferiores. Aumente para isolar os agudos. Mantenha abaixo do máximo."
+
+msgctxt "#30107"
+msgid "Hides frequencies above this value. Lower it to enlarge the bass range. Limited to half the sample rate."
+msgstr "Oculta frequências superiores. Reduza para ampliar os graves. O limite é metade da frequência de amostragem."
+
+msgctxt "#30108"
+msgid "Sounds below this level appear black. A more negative value reveals quieter sounds and background noise."
+msgstr "Abaixo deste nível o gráfico fica preto. Valores mais negativos revelam sons fracos e ruído de fundo."
+
+msgctxt "#30109"
+msgid "The brightest colour starts at this level. Lower it to highlight quieter passages. Keep it above the minimum."
+msgstr "A cor mais brilhante começa neste nível. Reduza para clarear trechos suaves, mantendo acima do mínimo."
+
+msgctxt "#30110"
+msgid "Music"
+msgstr "Música"
+
+msgctxt "#30111"
+msgid "Exploration"
+msgstr "Exploração"
+
+msgctxt "#30200"
+msgid "5"
+msgstr "5"
+
+msgctxt "#30201"
+msgid "10"
+msgstr "10"
+
+msgctxt "#30202"
+msgid "15"
+msgstr "15"
+
+msgctxt "#30203"
+msgid "20"
+msgstr "20"
+
+msgctxt "#30204"
+msgid "25"
+msgstr "25"
+
+msgctxt "#30205"
+msgid "30"
+msgstr "30"
+
+msgctxt "#30206"
+msgid "40"
+msgstr "40"
+
+msgctxt "#30207"
+msgid "50"
+msgstr "50"
+
+msgctxt "#30208"
+msgid "60"
+msgstr "60"
+
+msgctxt "#30209"
+msgid "75"
+msgstr "75"
+
+msgctxt "#30210"
+msgid "90"
+msgstr "90"
+
+msgctxt "#30211"
+msgid "105"
+msgstr "105"
+
+msgctxt "#30212"
+msgid "120"
+msgstr "120"
+
+msgctxt "#30213"
+msgid "150"
+msgstr "150"
+
+msgctxt "#30214"
+msgid "180"
+msgstr "180"
+
+msgctxt "#30215"
+msgid "210"
+msgstr "210"
+
+msgctxt "#30216"
+msgid "240"
+msgstr "240"
+
+msgctxt "#30217"
+msgid "270"
+msgstr "270"
+
+msgctxt "#30218"
+msgid "300"
+msgstr "300"
+
+msgctxt "#30219"
+msgid "0"
+msgstr "0"
+
+msgctxt "#30220"
+msgid "35"
+msgstr "35"
+
+msgctxt "#30221"
+msgid "45"
+msgstr "45"
+
+msgctxt "#30222"
+msgid "55"
+msgstr "55"
+
+msgctxt "#30223"
+msgid "65"
+msgstr "65"
+
+msgctxt "#30224"
+msgid "70"
+msgstr "70"
+
+msgctxt "#30225"
+msgid "80"
+msgstr "80"
+
+msgctxt "#30226"
+msgid "85"
+msgstr "85"
+
+msgctxt "#30227"
+msgid "95"
+msgstr "95"
+
+msgctxt "#30228"
+msgid "100"
+msgstr "100"
+
+msgctxt "#30229"
+msgid "200"
+msgstr "200"
+
+msgctxt "#30230"
+msgid "250"
+msgstr "250"
+
+msgctxt "#30231"
+msgid "350"
+msgstr "350"
+
+msgctxt "#30232"
+msgid "400"
+msgstr "400"
+
+msgctxt "#30233"
+msgid "450"
+msgstr "450"
+
+msgctxt "#30234"
+msgid "500"
+msgstr "500"
+
+msgctxt "#30235"
+msgid "550"
+msgstr "550"
+
+msgctxt "#30236"
+msgid "600"
+msgstr "600"
+
+msgctxt "#30237"
+msgid "650"
+msgstr "650"
+
+msgctxt "#30238"
+msgid "700"
+msgstr "700"
+
+msgctxt "#30239"
+msgid "750"
+msgstr "750"
+
+msgctxt "#30240"
+msgid "800"
+msgstr "800"
+
+msgctxt "#30241"
+msgid "850"
+msgstr "850"
+
+msgctxt "#30242"
+msgid "900"
+msgstr "900"
+
+msgctxt "#30243"
+msgid "950"
+msgstr "950"
+
+msgctxt "#30244"
+msgid "1000"
+msgstr "1000"
+
+msgctxt "#30245"
+msgid "-150"
+msgstr "-150"
+
+msgctxt "#30246"
+msgid "-145"
+msgstr "-145"
+
+msgctxt "#30247"
+msgid "-140"
+msgstr "-140"
+
+msgctxt "#30248"
+msgid "-135"
+msgstr "-135"
+
+msgctxt "#30249"
+msgid "-130"
+msgstr "-130"
+
+msgctxt "#30250"
+msgid "-125"
+msgstr "-125"
+
+msgctxt "#30251"
+msgid "-120"
+msgstr "-120"
+
+msgctxt "#30252"
+msgid "-115"
+msgstr "-115"
+
+msgctxt "#30253"
+msgid "-110"
+msgstr "-110"
+
+msgctxt "#30254"
+msgid "-105"
+msgstr "-105"
+
+msgctxt "#30255"
+msgid "-100"
+msgstr "-100"
+
+msgctxt "#30256"
+msgid "-95"
+msgstr "-95"
+
+msgctxt "#30257"
+msgid "-90"
+msgstr "-90"
+
+msgctxt "#30258"
+msgid "-85"
+msgstr "-85"
+
+msgctxt "#30259"
+msgid "-80"
+msgstr "-80"
+
+msgctxt "#30260"
+msgid "-75"
+msgstr "-75"
+
+msgctxt "#30261"
+msgid "-70"
+msgstr "-70"
+
+msgctxt "#30262"
+msgid "-65"
+msgstr "-65"
+
+msgctxt "#30263"
+msgid "-60"
+msgstr "-60"
+
+msgctxt "#30264"
+msgid "-55"
+msgstr "-55"
+
+msgctxt "#30265"
+msgid "-50"
+msgstr "-50"
+
+msgctxt "#30266"
+msgid "-45"
+msgstr "-45"
+
+msgctxt "#30267"
+msgid "-40"
+msgstr "-40"
+
+msgctxt "#30268"
+msgid "-35"
+msgstr "-35"
+
+msgctxt "#30269"
+msgid "-30"
+msgstr "-30"
+
+msgctxt "#30270"
+msgid "-25"
+msgstr "-25"
+
+msgctxt "#30271"
+msgid "-20"
+msgstr "-20"
+
+msgctxt "#30272"
+msgid "-15"
+msgstr "-15"
+
+msgctxt "#30273"
+msgid "-10"
+msgstr "-10"
+
+msgctxt "#30274"
+msgid "-5"
+msgstr "-5"
