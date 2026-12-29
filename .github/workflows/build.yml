@@ -14,11 +14,11 @@ jobs:
     env:
       SDK: ${{ github.workspace }}/kodi/xbmc/addons/kodi-dev-kit/include
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           path: addon
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           repository: xbmc/xbmc
           ref: ${{ matrix.revision }}
@@ -29,8 +29,35 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y g++-mingw-w64-x86-64-posix libegl-dev libgles-dev libgl1-mesa-dri
-          sdkmanager 'ndk;27.2.12479018'
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+      - name: Locate or install Android NDK r27c
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          version=27.2.12479018
+          ndk="$sdk_root/ndk/$version"
+          bin="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          if [[ ! -x "$bin/aarch64-linux-android21-clang++" || ! -x "$bin/armv7a-linux-androideabi21-clang++" ]]; then
+            manager="$(command -v sdkmanager || true)"
+            if [[ -z "$manager" ]]; then
+              for candidate in "$sdk_root"/cmdline-tools/{latest,*}/bin/sdkmanager "$sdk_root/tools/bin/sdkmanager"; do
+                if [[ -x "$candidate" ]]; then
+                  manager="$candidate"
+                  break
+                fi
+              done
+            fi
+            if [[ -z "$manager" ]]; then
+              echo "::error::sdkmanager missing from PATH and $sdk_root"
+              exit 1
+            fi
+            echo "Installing NDK $version using $manager"
+            "$manager" --sdk_root="$sdk_root" "ndk;$version"
+          fi
+          for compiler in aarch64-linux-android21-clang++ armv7a-linux-androideabi21-clang++; do
+            test -x "$bin/$compiler" || { echo "::error::Missing $bin/$compiler"; exit 1; }
+          done
+          echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
       - name: Test DSP, palettes, motion and offscreen rendering
         run: bash addon/scripts/test.sh "$SDK"
       - name: Compile binary add-ons
@@ -38,7 +65,7 @@ jobs:
           for target in android-aarch64 android-armv7 windows-x86_64; do
             bash addon/scripts/build.sh "$SDK" "$target"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: SpectrumAudio-${{ matrix.series }}
           path: addon/dist/*.zip
