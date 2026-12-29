@@ -1,0 +1,45 @@
+name: Build and test Spectrum Audio
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - series: Piers
+            revision: 6f3170b16c97ed2c5c25a515206b203ae2ad5c79
+    env:
+      SDK: ${{ github.workspace }}/kodi/xbmc/addons/kodi-dev-kit/include
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: addon
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: xbmc/xbmc
+          ref: ${{ matrix.revision }}
+          path: kodi
+          sparse-checkout: xbmc/addons/kodi-dev-kit/include
+          persist-credentials: false
+      - name: Install compilers and Mesa
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-x86-64-posix libegl-dev libgles-dev libgl1-mesa-dri
+          sdkmanager 'ndk;27.2.12479018'
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+      - name: Test DSP, palettes, motion and offscreen rendering
+        run: bash addon/scripts/test.sh "$SDK"
+      - name: Compile binary add-ons
+        run: |
+          for target in android-aarch64 android-armv7 windows-x86_64; do
+            bash addon/scripts/build.sh "$SDK" "$target"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpectrumAudio-${{ matrix.series }}
+          path: addon/dist/*.zip
+          if-no-files-found: error
