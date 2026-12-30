@@ -1,0 +1,141 @@
+name: Build experimental Linux ZIPs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [linux-x86_64, linux-aarch64, linux-armv7]
+    env:
+      target: ${{ matrix.target }}
+    steps:
+      - name: Install compilers and graphics libraries
+        run: |
+          set -euo pipefail
+          export DEBIAN_FRONTEND=noninteractive
+          case "$target" in
+            linux-aarch64) arch=arm64; triplet=aarch64-linux-gnu ;;
+            linux-armv7) arch=armhf; triplet=arm-linux-gnueabihf ;;
+            linux-x86_64) arch=amd64 ;;
+          esac
+          if [[ "$arch" != amd64 ]]; then dpkg --add-architecture "$arch"; fi
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates g++ python3 libgl-dev libegl-dev libgles-dev libgl1-mesa-dri libegl-mesa0
+          if [[ "$arch" != amd64 ]]; then
+            apt-get install -y --no-install-recommends "g++-$triplet" "libc6-dev-$arch-cross" qemu-user
+            cd /tmp
+            apt-get download "libgles2:$arch" "libglvnd0:$arch"
+            for f in libgles2_*.deb libglvnd0_*.deb; do dpkg-deb -x "$f" /tmp/graphics; done
+          fi
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: addon
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: xbmc/xbmc
+          ref: 6f3170b16c97ed2c5c25a515206b203ae2ad5c79
+          path: kodi
+          sparse-checkout: xbmc/addons/kodi-dev-kit/include
+          persist-credentials: false
+      - name: Compile, test, load and package
+        run: |
+          export SDK="$PWD/kodi/xbmc/addons/kodi-dev-kit/include"
+          cd addon
+          set -euo pipefail
+          out="$PWD/build/$target"
+          mkdir -p "$out" dist
+          flags=(-O2 -std=c++17 -pthread)
+          case "$target" in
+           linux-x86_64) compiler=g++; api=-DHAS_GL=1; link=(-l:libGL.so.1); runner=() ;;
+           linux-aarch64|linux-armv7)
+            if [[ "$target" == linux-aarch64 ]]; then
+              triplet=aarch64-linux-gnu; emulator=qemu-aarch64
+            else
+              triplet=arm-linux-gnueabihf; emulator=qemu-arm
+              flags+=(-march=armv7-a -mfpu=vfpv3-d16 -mfloat-abi=hard)
+            fi
+            compiler=$triplet-g++; api=-DHAS_GLES=2
+            runner=("$emulator" -L "${ROOTFS:-}/usr/$triplet")
+            link=("-L${ROOTFS:-/tmp/graphics}/usr/lib/$triplet" -l:libGLESv2.so.2)
+            if [[ -n "${ROOTFS:-}" ]]; then flags+=("--sysroot=$ROOTFS"); fi ;;
+           *) exit 2 ;;
+          esac
+          so="$out/visualization.spectrumaudio.so"
+          defs=(-DTARGET_LINUX -DTARGET_POSIX -DBUILD_KODI_ADDON -DADDON_GLOBAL_VERSION_MAIN_USED -DADDON_GLOBAL_VERSION_GUI_USED -DADDON_INSTANCE_VERSION_VISUALIZATION_USED "$api")
+          "$compiler" "${flags[@]}" -fPIC -shared -fvisibility=hidden -s -I"$SDK" "${defs[@]}" src/Addon.cpp src/Spectrum.cpp src/RendererGL.cpp "${link[@]}" -Wl,--no-undefined,-soname,visualization.spectrumaudio.so -o "$so"
+          readelf -d "$so" | grep NEEDED
+          nm -D --defined-only "$so" > "$out/symbols"
+          for name in ADDON_Create ADDON_GetTypeVersion ADDON_GetTypeMinVersion; do grep -w "$name" "$out/symbols"; done
+          "$compiler" "${flags[@]}" -Isrc tests/test.cpp src/Spectrum.cpp -o "$out/test"
+          "${runner[@]}" "$out/test"
+          if [[ "$target" == linux-x86_64 ]]; then
+            sed -e 's|GLES2/gl2.h|GL/gl.h|' -e 's/EGL_OPENGL_ES2_BIT/EGL_OPENGL_BIT/' -e 's/EGL_CONTEXT_CLIENT_VERSION, 2, EGL_NONE/EGL_NONE/' -e '/auto ctx = /i\  assert(eglBindAPI(EGL_OPENGL_API));' tests/smoke.cpp > "$out/gl.cpp"
+            "$compiler" "${flags[@]}" -Isrc -I"$SDK" "${defs[@]}" "$out/gl.cpp" src/RendererGL.cpp src/Spectrum.cpp src/Addon.cpp -l:libEGL.so.1 -l:libGL.so.1 -o "$out/gl"
+            EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 "$out/gl"
+            bash scripts/test.sh "$SDK"
+          fi
+          cat > "$out/load.cpp" <<'CPP'
+          #include <dlfcn.h>
+          #include <cstdio>
+          int main(int argc, char** argv) {
+            void* h = dlopen(argv[1], RTLD_NOW | RTLD_LOCAL);
+            if (!h) { puts(dlerror()); return 1; }
+            for (const char* name : {"ADDON_Create","ADDON_GetTypeVersion","ADDON_GetTypeMinVersion"}) {
+              if (!dlsym(h,name)) { puts(dlerror()); return 2; }
+            }
+            puts("dlopen + dlsym OK");
+            return dlclose(h);
+          }
+          CPP
+          "$compiler" "${flags[@]}" "$out/load.cpp" -include initializer_list -ldl -o "$out/load"
+          if [[ "$target" == linux-x86_64 ]]; then
+            "$out/load" "$so"
+          else
+            "${runner[@]}" -E "LD_LIBRARY_PATH=${ROOTFS:-/tmp/graphics}/usr/lib/$triplet" "$out/load" "$so"
+          fi
+          python3 - "$SDK" "$target" "$so" <<'PY'
+          from pathlib import Path
+          import re,sys,zipfile,xml.etree.ElementTree as ET
+          sdk,target,so=sys.argv[1:]
+          so=Path(so)
+          data=so.read_bytes()
+          assert data[:4]==b'\x7fELF'
+          assert int.from_bytes(data[18:20],'little')=={'linux-armv7':40,'linux-aarch64':183,'linux-x86_64':62}[target]
+          name='visualization.spectrumaudio'
+          manifest=(Path(name)/'addon.xml.in').read_text()
+          versions=(Path(sdk)/'kodi/versions.h').read_text()
+          deps=[]
+          for key,dep in [('GLOBAL_VERSION_MAIN','global.main'),('GLOBAL_VERSION_GUI','global.gui'),('INSTANCE_VERSION_VISUALIZATION','instance.visualization')]:
+              ver=re.search(r'#define\s+ADDON_'+key+r'\s+"([^"]+)"',versions)[1]
+              deps.append(f'<import addon="kodi.binary.{dep}" version="{ver}"/>')
+          assert ver=='5.0.0'
+          manifest=manifest.replace('@ADDON_DEPENDS@',''.join(deps)).replace('library_@PLATFORM@','library_linux').replace('@PLATFORM@',target).replace('@LIBRARY_FILENAME@',so.name)
+          xml=ET.fromstring(manifest)
+          assert xml.find('extension').get('library_linux')==so.name
+          assert xml.findtext('.//platform')==target
+          dest=Path('dist')/f"{name}-{xml.get('version')}-Piers-experimental-{target}.zip"
+          with zipfile.ZipFile(dest,'w',8) as z:
+              z.writestr(name+'/addon.xml',manifest)
+              z.write(so,name+'/'+so.name)
+              z.write('LICENSE',name+'/LICENSE')
+              for f in sorted((Path(name)/'resources').rglob('*')):
+                  if f.is_file(): z.write(f)
+          with zipfile.ZipFile(dest) as z:
+              assert not z.testzip() and z.read(name+'/'+so.name)==data
+              assert all(name+'/'+a.text in z.namelist() for a in xml.findall('.//assets/*'))
+          print(dest)
+          PY
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: SpectrumAudio-${{ matrix.target }}
+          path: addon/dist/*-experimental-linux-*.zip
+          if-no-files-found: error
