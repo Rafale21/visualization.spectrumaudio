@@ -4,18 +4,48 @@
 
 A scrolling spectrogram for Kodi music playback. Read time from left to right, frequency from bottom to top and signal level from dark to bright. Switch to vertical scrolling or a logarithmic scale in the add-on settings.
 
-![Spectrum Audio in Kodi, red and orange spectrogram](visualization.spectrumaudio/resources/spectrum-1.jpg)
+## Downloads · [1.0.0](https://github.com/Rafale21/visualization.spectrumaudio/releases/tag/v1.0.0) for Kodi 22 Piers
 
-*Spectrum Audio during music playback in Kodi.*
+Choose the architecture of **your installed Kodi app**. For 64-bit Kodi on NVIDIA Shield TV, use the first row.
+
+| Platform | Architecture | Public ZIP | Playback in Kodi |
+| --- | --- | --- | --- |
+| Android TV & Android | ARM64 · 64-bit | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-android-aarch64.zip) | Tested on NVIDIA Shield TV |
+| Windows | x64 | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-windows-x86_64.zip) | Tested on Windows · MinGW build |
+| Android TV & Android | ARMv7 · 32-bit | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-android-armv7.zip) | Compiled · No device test |
+
+[SHA-256 checksums for the three public ZIPs](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/SHA256SUMS.txt)
+
+### Experimental downloads · No playback tests in Kodi
+
+Sign in to GitHub to download these builds. **Extract the outer archive once** to get the add-on ZIP. The Apple downloads expire on 29 March 2027 and the Linux downloads on 30 March 2027. Check [Apple builds](https://github.com/Rafale21/visualization.spectrumaudio/actions/workflows/apple.yml) or [Linux builds](https://github.com/Rafale21/visualization.spectrumaudio/actions/workflows/linux.yml) for newer artifacts.
+
+| Platform | Architecture | GitHub Actions | Checks completed |
+| --- | --- | --- | --- |
+| Linux | x86-64 · OpenGL | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52774517191/artifacts/18250937551) | Audio, library loading and offscreen rendering |
+| Linux | ARM64 · OpenGL ES | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52774517191/artifacts/18249993361) | Audio and library loading under QEMU |
+| Linux | ARMv7 hard-float · OpenGL ES | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52774517191/artifacts/18250987460) | Audio and library loading under QEMU |
+| macOS | Apple Silicon | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52606377153/artifacts/18181885376) | Build and packaging only |
+| macOS | Intel x64 | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52606377153/artifacts/18180888039) | Build and packaging only |
+| Apple TV · tvOS | ARM64 | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52611108644/artifacts/18183865047) | Build and packaging only |
+| iPhone & iPad | ARM64 | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52611315050/artifacts/18184480017) | Build and packaging only |
+
+**Apple TV, iPhone and iPad** — These packages are for developers. The add-on may need to be bundled with Kodi and signed before it can run. [Apple build notes](docs/APPLE.md)
+
+**Linux** — Check your graphics backend and distribution. These builds require glibc 2.38 and GLIBCXX_3.4.30 or later. Some Kodi packages and systems such as LibreELEC may need a distribution-specific build.
 
 ## Install Spectrum Audio
 
-1. Check the Kodi major version and the architecture of the installed app. This project targets **Kodi 22 Piers**. Select **Android ARM64** (aarch64), **Android ARM32** (armv7) or **Windows x64**. Use the same architecture as Kodi.
-2. Keep the matching visualization.spectrumaudio ZIP intact. If downloading a CI artifact, extract the outer artifact once.
-3. In Kodi, open Add-ons → Install from zip file. Use only a trusted build. Select Spectrum Audio as the music visualization and start music in full screen.
-4. Existing settings may persist. Reset add-on settings to try the defaults.
+1. Keep the inner `visualization.spectrumaudio` ZIP intact. Public ZIPs are ready to use as downloaded.
+2. On systems that support installing binary add-ons from ZIP, open **Add-ons → Install from zip file** and choose the ZIP.
+3. Go to **Settings → Player → Music → Visualization**, select **Spectrum Audio** and start music in full screen.
+4. If you have settings from an older build, reset the add-on settings to try the defaults.
 
-**Version 1.0.0** · Kodi 22 Piers. See [test plan](docs/TESTING.md) and [release notes](CHANGELOG.md).
+[Report a test result or issue](https://github.com/Rafale21/visualization.spectrumaudio/issues) with your device, OS, Kodi version, ZIP filename and what happened. See the [test plan](docs/TESTING.md) and [release notes](CHANGELOG.md).
+
+![Spectrum Audio in Kodi, red and orange spectrogram](visualization.spectrumaudio/resources/spectrum-1.jpg)
+
+*Spectrum Audio during music playback in Kodi.*
 
 ## Explore the sound
 
@@ -42,7 +72,3 @@ The audio callback uses a bounded non-blocking queue. If the renderer falls behi
 Analysis runs on a separate worker thread. FFT stages use NEON on supported ARM builds and runtime-dispatched AVX2 on x86-64 GCC builds, with a portable fallback. The renderer uses 512, 1024 or 2048 frequency samples depending on the initial viewport, and 2048 time slots. One byte per sample plus a 256-entry color lookup table lets the GPU recolor previous strips without recomputing the FFT. Only new strips are uploaded during normal playback. The GPU scrolls a circular texture using elapsed time and a small visual delay. The add-on uses the audio Kodi supplies. It does not record from the microphone or send data over the network.
 
 [Build instructions](docs/BUILD.md) · [License](LICENSE) · GPL-2.0-or-later
-
-## Apple platforms
-
-Experimental [Apple build support](docs/APPLE.md) covers macOS, iOS/iPadOS and tvOS. Apple builds still need compilation and playback testing. Apple packages are excluded from 1.0.0 releases.
