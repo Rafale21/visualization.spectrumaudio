@@ -14,21 +14,21 @@ Choose the architecture of **your installed Kodi app**. For 64-bit Kodi on NVIDI
 | Windows | x64 | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-windows-x86_64.zip) | Tested on Windows · MinGW build |
 | Android TV & Android | ARMv7 · 32-bit | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-android-armv7.zip) | Compiled · No device test |
 
-[SHA-256 checksums for the three public ZIPs](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/SHA256SUMS.txt)
+[SHA-256 checksums for Windows and Android only](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/SHA256SUMS.txt)
 
 ### Experimental downloads · No playback tests in Kodi
 
-Sign in to GitHub to download these builds. **Extract the outer archive once** to get the add-on ZIP. The Apple downloads expire on 29 March 2027 and the Linux downloads on 30 March 2027. Check [Apple builds](https://github.com/Rafale21/visualization.spectrumaudio/actions/workflows/apple.yml) or [Linux builds](https://github.com/Rafale21/visualization.spectrumaudio/actions/workflows/linux.yml) for newer artifacts.
+These seven builds are available for testing. Compilation succeeded for all seven. Installation and playback in Kodi still need verification on each platform.
 
-| Platform | Architecture | GitHub Actions | Checks completed |
+| Platform | Architecture | Public ZIP | Checks completed |
 | --- | --- | --- | --- |
-| Linux | x86-64 · OpenGL | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52774517191/artifacts/18250937551) | Audio, library loading and offscreen rendering |
-| Linux | ARM64 · OpenGL ES | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52774517191/artifacts/18249993361) | Audio and library loading under QEMU |
-| Linux | ARMv7 hard-float · OpenGL ES | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52774517191/artifacts/18250987460) | Audio and library loading under QEMU |
-| macOS | Apple Silicon | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52606377153/artifacts/18181885376) | Build and packaging only |
-| macOS | Intel x64 | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52606377153/artifacts/18180888039) | Build and packaging only |
-| Apple TV · tvOS | ARM64 | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52611108644/artifacts/18183865047) | Build and packaging only |
-| iPhone & iPad | ARM64 | [Download](https://github.com/Rafale21/visualization.spectrumaudio/actions/runs/52611315050/artifacts/18184480017) | Build and packaging only |
+| Linux | x86-64 · OpenGL | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-experimental-linux-x86_64.zip) | Audio, library loading and offscreen rendering |
+| Linux | ARM64 · OpenGL ES | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-experimental-linux-aarch64.zip) | Audio and library loading under QEMU |
+| Linux | ARMv7 hard-float · OpenGL ES | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-experimental-linux-armv7.zip) | Audio and library loading under QEMU |
+| macOS | Apple Silicon | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-experimental-osx-arm64.zip) | Build and packaging only |
+| macOS | Intel x64 | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-experimental-osx-x86_64.zip) | Build and packaging only |
+| Apple TV · tvOS | ARM64 | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-experimental-tvos-aarch64.zip) | Build and packaging only |
+| iPhone & iPad | ARM64 | [Download ZIP](https://github.com/Rafale21/visualization.spectrumaudio/releases/download/v1.0.0/visualization.spectrumaudio-1.0.0-Piers-experimental-ios-aarch64.zip) | Build and packaging only |
 
 **Apple TV, iPhone and iPad** — These packages are for developers. The add-on may need to be bundled with Kodi and signed before it can run. [Apple build notes](docs/APPLE.md)
 
@@ -36,7 +36,7 @@ Sign in to GitHub to download these builds. **Extract the outer archive once** t
 
 ## Install Spectrum Audio
 
-1. Keep the inner `visualization.spectrumaudio` ZIP intact. Public ZIPs are ready to use as downloaded.
+1. Download the ZIP for your platform and keep it intact. Read the platform notes above before installing an experimental build.
 2. On systems that support installing binary add-ons from ZIP, open **Add-ons → Install from zip file** and choose the ZIP.
 3. Go to **Settings → Player → Music → Visualization**, select **Spectrum Audio** and start music in full screen.
 4. If you have settings from an older build, reset the add-on settings to try the defaults.
